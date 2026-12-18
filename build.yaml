@@ -8,19 +8,22 @@
 # board: [ "nice_nano_v2" ]
 # shield: [ "corne_left", "corne_right" ]
 # include:
-#   - board: bdn9_rev2
-#   - board: nice_nano_v2
-#     shield: reviung41
-#   - board: nice_nano_v2
-#     shield: corne_left
-#     cmake-args: -DCONFIG_ZMK_USB_LOGGING=y
-#     artifact-name: corne_left_with_logging
-#
----
-include:
+ # 右手側（親機）。Shift判定を3パターンで出し分ける
  - board: seeeduino_xiao_ble
    shield: roBa_R
    snippet: studio-rpc-usb-uart
+   cmake-args: -DDTS_EXTRA_CPPFLAGS=-DSHIFT_PROFILE=1
+   artifact-name: roBa_R-shift1-odayaka
+ - board: seeeduino_xiao_ble
+   shield: roBa_R
+   snippet: studio-rpc-usb-uart
+   cmake-args: -DDTS_EXTRA_CPPFLAGS=-DSHIFT_PROFILE=2
+   artifact-name: roBa_R-shift2-futsuu
+ - board: seeeduino_xiao_ble
+   shield: roBa_R
+   snippet: studio-rpc-usb-uart
+   cmake-args: -DDTS_EXTRA_CPPFLAGS=-DSHIFT_PROFILE=3
+   artifact-name: roBa_R-shift3-kikiyasui
  - board: seeeduino_xiao_ble
    shield: roBa_L
  - board: seeeduino_xiao_ble
